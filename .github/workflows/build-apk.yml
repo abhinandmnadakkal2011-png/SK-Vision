@@ -1,5 +1,7 @@
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 name: Build SK Vision APK
 
 on:
@@ -212,5 +214,4 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SK-Vision-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          
